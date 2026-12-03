@@ -224,3 +224,4 @@ __marimo__/
 
 #genereated source files(recreate with generators/)
 data/
+.vscode/

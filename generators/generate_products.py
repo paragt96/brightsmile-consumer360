@@ -47,3 +47,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# git add generators/generate_products.py
+# git commit -m "add product master generator with mixed-case names"
+# git push -u origin feature/day1-generators
