@@ -54,7 +54,7 @@ def add_blank_emails(df, pct):
 # adding duplicate emails in random 2% rows
 def add_duplicate(df, pct, fake):
     """Copy pct of rows as 'updates': same consumer_id, new city, later modify_ts."""
-    dups = df.sample(frac=pct, random_state = SEED).copy()
+    dups = df.sample(frac=pct, random_state = SEED+1).copy()
     dups["city"] = [fake.city() for _ in range(len(dups))]
     dups["modify_ts"] = dups["modify_ts"] + pd.to_timedelta([random.randint(1,30) for _ in range(len(dups))], unit="D")
 
@@ -89,4 +89,3 @@ if __name__ == "__main__":
 
 # for quick validation: row_cnt_key vs key_count_check
 #uv run python -c "import pandas as pd; df=pd.read_csv('data/raw/consumer_na.csv'); print(len(df), df['consumer_id'].nunique(), (df['email'].fillna('')=='').sum())"
-
